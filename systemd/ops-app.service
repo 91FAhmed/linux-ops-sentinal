@@ -1,0 +1,26 @@
+[Unit]
+Description=Linux Ops Sentinel Demo Service
+After=network.target
+
+[Service]
+Type=simple
+User=opsapp
+Group=opsapp
+WorkingDirectory=/opt/ops-app
+StateDirectory=ops-app
+ExecStart=/usr/bin/python3 /opt/ops-app/app.py
+Restart=on-failure
+RestartSec=3
+
+# Resource limits (cgroups v2)
+MemoryMax=128M
+CPUQuota=50%
+
+# Sandboxing
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

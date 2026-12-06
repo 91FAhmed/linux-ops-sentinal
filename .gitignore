@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.pem
+*.key
+incidents/
+monitoring/grafana/data/
+monitoring/prometheus/data/

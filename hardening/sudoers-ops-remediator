@@ -1,0 +1,4 @@
+opsremediator ALL=(root) NOPASSWD: /usr/bin/systemctl restart ops-app
+opsremediator ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx
+opsremediator ALL=(root) NOPASSWD: /usr/bin/rm -f /var/lib/ops-app/force_unhealthy
+opsremediator ALL=(root) NOPASSWD: /usr/local/sbin/ops-clean-disk.sh

@@ -1,0 +1,12 @@
+route:
+  receiver: "self-healer"
+  group_by: ["alertname"]
+  group_wait: 5s
+  group_interval: 30s
+  repeat_interval: 5m
+
+receivers:
+  - name: "self-healer"
+    webhook_configs:
+      - url: "http://127.0.0.1:9101/alert"
+        send_resolved: true
